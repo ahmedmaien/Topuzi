@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BD Free Fire Top-Up</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+body{font-family:'Orbitron',sans-serif;background:#070707;color:#fff;margin:0;padding:30px;text-align:center;}
+h1{color:#00eaff;text-shadow:0 0 12px #00eaff;margin-bottom:10px;}
+.grid{max-width:980px;margin:20px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.card{background:linear-gradient(180deg, rgba(20,20,20,0.9), rgba(10,10,10,0.85));border:1px solid #00bcd4;padding:14px;border-radius:10px;box-shadow:0 0 16px #00eaff22;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer;}
+.card.selected{border-color:#00ff99;}
+.left{flex:1;}
+.left .title{font-weight:600;font-size:18px;color:#fff;}
+.left .subtitle{font-size:13px;color:#bfc9cc;}
+.price{font-size:20px;font-weight:700;color:#ffb74d;text-align:right;}
+.buybtn{display:block;margin:26px auto 0;background:#00eaff;color:#000;border:none;padding:12px 20px;border-radius:8px;font-weight:700;cursor:pointer;box-shadow:0 0 18px #00eaff;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;}
+.modal{background:#0b0b0b;border:2px solid #00eaff;padding:18px;border-radius:10px;width:340px;color:#fff;text-align:left;}
+.modal h3{color:#00eaff;margin-top:0;}
+.row{display:flex;justify-content:space-between;margin:8px 0;}
+input[type="text"]{width:100%;padding:6px;margin-top:6px;border-radius:6px;border:1px solid #222;background:#111;color:#fff;}
+.confirm{background:#00ff88;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;}
+.cancel{background:#ff5c5c;border:none;padding:10px 12px;border-radius:8px;cursor:pointer;color:#fff;margin-left:10px;}
+@media(max-width:420px){.modal{width:90%;}}
+</style>
+</head>
+<body>
+
+<h1>BD Free Fire Top-Up</h1>
+<p style="color:#bfc9cc;">Select a package and enter your Game UID. Payment via bKash/Nagad. After submit, you'll get Telegram notification to verify and diamond delivery will be manual.</p>
+
+<div class="grid" id="grid">
+  <!-- Custom Packages -->
+  <div class="card" data-diamonds="100" data-price="77">
+    <div class="left"><div class="title">100 Diamonds</div><div class="subtitle">Popular Pack</div></div><div class="price">77 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="115" data-price="81">
+    <div class="left"><div class="title">115 Diamonds</div><div class="subtitle">Promo Pack</div></div><div class="price">81 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="240" data-price="160">
+    <div class="left"><div class="title">240 Diamonds</div><div class="subtitle">Mega Pack</div></div><div class="price">160 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="355" data-price="240">
+    <div class="left"><div class="title">355 Diamonds</div><div class="subtitle">Large Pack</div></div><div class="price">240 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="480" data-price="315">
+    <div class="left"><div class="title">480 Diamonds</div><div class="subtitle">Huge Pack</div></div><div class="price">315 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="505" data-price="330">
+    <div class="left"><div class="title">505 Diamonds</div><div class="subtitle">Special Pack</div></div><div class="price">330 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="610" data-price="398">
+    <div class="left"><div class="title">610 Diamonds</div><div class="subtitle">Pro Pack</div></div><div class="price">398 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="850" data-price="555">
+    <div class="left"><div class="title">850 Diamonds</div><div class="subtitle">Value+ Pack</div></div><div class="price">555 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="1090" data-price="710">
+    <div class="left"><div class="title">1090 Diamonds</div><div class="subtitle">XL Pack</div></div><div class="price">710 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="1240" data-price="790">
+    <div class="left"><div class="title">1240 Diamonds</div><div class="subtitle">XL+ Pack</div></div><div class="price">790 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="1850" data-price="1180">
+    <div class="left"><div class="title">1850 Diamonds</div><div class="subtitle">Super Pack</div></div><div class="price">1180 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="2090" data-price="1335">
+    <div class="left"><div class="title">2090 Diamonds</div><div class="subtitle">Super+ Pack</div></div><div class="price">1335 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="2530" data-price="1575">
+    <div class="left"><div class="title">2530 Diamonds</div><div class="subtitle">Mega+ Pack</div></div><div class="price">1575 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="3140" data-price="1952">
+    <div class="left"><div class="title">3140 Diamonds</div><div class="subtitle">Ultra Pack</div></div><div class="price">1952 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="4010" data-price="2499">
+    <div class="left"><div class="title">4010 Diamonds</div><div class="subtitle">Bulk Pack</div></div><div class="price">2499 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="5060" data-price="3125">
+    <div class="left"><div class="title">5060 Diamonds</div><div class="subtitle">Bulk+ Pack</div></div><div class="price">3125 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="10120" data-price="6225">
+    <div class="left"><div class="title">10120 Diamonds</div><div class="subtitle">Ultimate Pack</div></div><div class="price">6225 ৳</div>
+  </div>
+
+  <!-- Passes -->
+  <div class="card" data-diamonds="0" data-price="155">
+    <div class="left"><div class="title">Weekly Pass</div><div class="subtitle">Special weekly</div></div><div class="price">155 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="0" data-price="768">
+    <div class="left"><div class="title">Monthly Pass</div><div class="subtitle">Monthly subscription</div></div><div class="price">768 ৳</div>
+  </div>
+
+  <div class="card" data-diamonds="0" data-price="407">
+    <div class="left"><div class="title">Full Level-Up Pass</div><div class="subtitle">Max level reward</div></div><div class="price">407 ৳</div>
+  </div>
+
+</div>
+
+<button class="buybtn" id="buyBtn">Buy Selected</button>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Top-Up Request</h3>
+    <div class="row"><div>Package:</div><div id="mPackage">—</div></div>
+    <div class="row"><div>Price:</div><div id="mPrice">—</div></div>
+    <div class="row"><div>Game UID:</div><div><input id="gameId" type="text" placeholder="Enter Game UID"></div></div>
+    <div class="row"><div>TXID:</div><div><input id="txId" type="text" placeholder="Enter TXID"></div></div>
+    <div style="margin-top:12px;text-align:right;">
+      <button class="confirm" id="confirmBtn">Submit Request</button>
+      <button class="cancel" id="cancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+let selectedCard = null;
+
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    cards.forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedCard = card;
+  });
+});
+
+const buyBtn = document.getElementById('buyBtn');
+const modalBg = document.getElementById('modalBg');
+const mPackage = document.getElementById('mPackage');
+const mPrice = document.getElementById('mPrice');
+const gameIdInput = document.getElementById('gameId');
+const txIdInput = document.getElementById('txId');
+const confirmBtn = document.getElementById('confirmBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+
+buyBtn.addEventListener('click',()=>{
+  if(!selectedCard){ alert('Please select a package'); return; }
+  mPackage.textContent = selectedCard.dataset.diamonds > 0 ? selectedCard.dataset.diamonds + ' Diamonds' : selectedCard.querySelector('.title').textContent;
+  mPrice.textContent = selectedCard.dataset.price + ' ৳';
+  modalBg.style.display='flex';
+});
+
+cancelBtn.addEventListener('click',()=>{ modalBg.style.display='none'; });
+
+confirmBtn.addEventListener('click',()=>{
+  const gameId = gameIdInput.value.trim();
+  const txId = txIdInput.value.trim();
+  if(!gameId || !txId){ alert('Enter Game UID and TXID'); return; }
+  
+  // Telegram notification simulation
+  const packageName = selectedCard.dataset.diamonds > 0 ? selectedCard.dataset.diamonds + ' Diamonds' : selectedCard.querySelector('.title').textContent;
+  const price = selectedCard.dataset.price + ' ৳';
+  
+  alert(`New Top-Up Request:\nGame UID: ${gameId}\nPackage: ${packageName}\nPrice: ${price}\nTXID: ${txId}\n\nSend diamonds manually using BD Top Sell / Reseller account.`);
+  
+  // reset
+  modalBg.style.display='none';
+  gameIdInput.value='';
+  txIdInput.value='';
+  cards.forEach(c=>c.classList.remove('selected'));
+  selectedCard=null;
+});
+</script>
+
+</body>
+</html>
